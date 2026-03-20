@@ -1,9 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Goldene Schere — Präzision & Stil</title>
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Goldene Schere | Exklusive Haarkunst & Friseur in Kiel</title>
+    <meta name="title" content="Goldene Schere | Exklusive Haarkunst & Friseur in Kiel" />
+    <meta name="description" content="Der Premium-Friseursalon 'Goldene Schere' in Kiel. Erleben Sie meisterhafte Haarkunst, Präzision und Stil. Sichern Sie sich Ihren Termin in der Kirchhofallee." />
+    <meta name="keywords" content="Goldene Schere, Friseur Kiel, Herrenfriseur Kiel, Barbershop Kiel, Haarkunst, Friseursalon Kiel, Haarschnitt Kiel" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Goldene Schere" />
+    
+    <!-- Open Graph for Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Goldene Schere" />
+    <meta property="og:title" content="Goldene Schere | Exklusive Haarkunst in Kiel" />
+    <meta property="og:description" content="Premium-Friseursalon & Barbershop in Kiel. Traditionelle Handwerkskunst trifft auf zeitgemäße Ästhetik." />
+    <meta property="og:url" content="https://goldene-schere-kiel.de/" />
+    
+    <!-- Local Business / Geo Meta Tags -->
+    <meta name="geo.region" content="DE-SH" />
+    <meta name="geo.placename" content="Kiel" />
+    <meta name="geo.position" content="54.31694;10.12222" />
+    <meta name="ICBM" content="54.31694, 10.12222" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,400;1,700;1,900&display=swap" rel="stylesheet">
@@ -11,6 +32,45 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Structured Data (JSON-LD) for Local Business SEO -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HairSalon",
+        "name": "Goldene Schere",
+        "description": "Premium-Friseursalon und Barbershop in Kiel. Traditionelle Handwerkskunst trifft auf zeitgemäße Ästhetik.",
+        "url": "https://goldene-schere-kiel.de",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Kirchhofallee 44–48",
+          "addressLocality": "Kiel",
+          "postalCode": "24114",
+          "addressCountry": "DE"
+        },
+        "telephone": "0431 28900651",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "18:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:00",
+            "closes": "13:00"
+          }
+        ],
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 54.31694,
+          "longitude": 10.12222
+        }
+      }
+    </script>
   </body>
 </html>
 
