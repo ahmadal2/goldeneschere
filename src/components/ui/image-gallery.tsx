@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { Instagram, Play, ExternalLink } from 'lucide-react';
+import logo from '../logo.png';
 
 type ReelData = {
   id: number;
@@ -9,8 +10,7 @@ type ReelData = {
   url?: string;
 };
 
-const REELS: ReelData[] = [
-  {
+const REELS: ReelData[] = [  {
     id: 1,
     reelUrl: "https://www.instagram.com/reel/DWFTL3CjA6s/",
     label: "Professional Work"
@@ -94,26 +94,42 @@ export const ImageGallery = () => {
 
         <div className="reels-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {REELS.map((reel) => (
-            <div 
+            <a
               key={reel.id}
-              className="reel-card group relative aspect-[9/16] overflow-hidden rounded-xl bg-white border border-obsidian/10 shadow-sm transition-all duration-700 hover:shadow-2xl hover:-translate-y-2 flex items-center justify-center p-0"
+              href={reel.reelUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="reel-card group relative aspect-[9/16] overflow-hidden rounded-xl bg-white border border-obsidian/10 shadow-sm transition-all duration-700 hover:shadow-2xl hover:-translate-y-2 flex items-center justify-center"
             >
-              {/* Instagram Official Embed */}
-              <iframe 
-                src={`${reel.reelUrl}embed`}
-                className="w-full h-full border-0 absolute inset-0 scale-[1.01]"
-                scrolling="no"
-                allowTransparency={true}
-                allow="encrypted-media"
-                title={`Instagram Reel ${reel.id}`}
-              />
-              
-              {/* Loading Placeholder behind iframe */}
-              <div className="absolute inset-0 -z-10 flex flex-col items-center justify-center bg-[#faf9f6]">
-                <div className="w-8 h-8 rounded-full border-2 border-champagne border-t-transparent animate-spin mb-4" />
-                <span className="font-mono text-[10px] text-obsidian/40 uppercase tracking-widest">Lade Reel...</span>
+              <div className="w-full h-full bg-obsidian flex flex-col items-center justify-center p-8 transition-transform duration-1000 group-hover:scale-105">
+                <img 
+                  src={logo} 
+                  alt={reel.label}
+                  className="w-3/4 max-w-[150px] h-auto object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-700"
+                />
               </div>
-            </div>
+              
+              {/* Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity duration-500" />
+              
+              <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 bg-obsidian/10 backdrop-blur-[1px]">
+                <div className="w-16 h-16 rounded-full bg-white/20 border border-white/40 flex items-center justify-center transform scale-90 group-hover:scale-100 transition-transform duration-700">
+                  <Play className="w-6 h-6 text-white fill-white" />
+                </div>
+              </div>
+
+              <div className="absolute bottom-10 left-10 right-10">
+                <span className="font-mono text-[10px] text-white uppercase tracking-[0.3em] block mb-2 opacity-80 group-hover:opacity-100 transition-all duration-500 transform translate-y-0">
+                  {reel.label}
+                </span>
+                <div className="h-px w-8 bg-champagne transition-all duration-500 group-hover:w-full" />
+              </div>
+
+              {/* Instagram tag */}
+              <div className="absolute top-8 right-8 w-8 h-8 rounded-full bg-black/20 backdrop-blur-md flex items-center justify-center opacity-80 group-hover:opacity-100 transition-all duration-300">
+                <Instagram className="w-4 h-4 text-white" />
+              </div>
+            </a>
           ))}
         </div>
 
